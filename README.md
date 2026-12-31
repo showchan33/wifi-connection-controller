@@ -74,4 +74,4 @@ Configuration changes are read on service restart. Invalid or unreadable configu
 
 ## License
 
-The original project describes its license as GPL but does not specify a version. No license file is currently included in the repository.
+This project is licensed under the GNU General Public License, version 3 or (at your option) any later version. See [LICENSE](LICENSE) for the GPL version 3 text.
