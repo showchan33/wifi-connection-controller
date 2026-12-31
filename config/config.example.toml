@@ -1,0 +1,41 @@
+# Set the interface, LAN endpoints, and existing NetworkManager profiles before use.
+interface = "wlan0"
+dry_run = true
+log_level = "info" # "info" or "error"
+monitor_interval_secs = 30
+failures = 3
+retry_interval_secs = 300
+connect_timeout_secs = 60
+check_timeout_secs = 3
+verify_interval_secs = 5
+verify_attempts = 3
+restart_enabled = true
+restart_interval_secs = 900
+dns_enabled = true
+dns_names = ["example.com"]
+
+# Defaults: Cloudflare and Google DNS over TCP; change these if inappropriate.
+[[internet]]
+host = "1.1.1.1"
+port = 443
+
+[[internet]]
+host = "8.8.8.8"
+port = 443
+
+# Replace with at least one reachable LAN service (TCP host and port).
+[[lan]]
+host = "192.0.2.1"
+port = 80
+
+# Only these profiles are candidates; order determines priority.
+[[candidates]]
+profile = "home-wifi"
+# bssid = "02:00:00:00:00:01"
+# Optional candidate-specific LAN endpoints override the common LAN list.
+# lan = [{ host = "192.0.2.1", port = 80 }]
+
+# The same profile can be listed again with a different BSSID.
+# [[candidates]]
+# profile = "home-wifi"
+# bssid = "02:00:00:00:00:02"

@@ -1,0 +1,14 @@
+[Unit]
+Description=Wi-Fi network recovery controller
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/wifi-connection-controller /etc/wifi-connection-controller/config.toml
+Restart=on-failure
+RestartSec=10
+RestartPreventExitStatus=2
+
+[Install]
+WantedBy=multi-user.target
